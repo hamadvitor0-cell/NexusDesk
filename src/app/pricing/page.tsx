@@ -1,6 +1,12 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { PlanComparison } from "@/components/billing/billing-components";
 import { Button } from "@/components/ui/button";
+
+export const metadata: Metadata = {
+  title: "Preços",
+  description: "Planos Free, Pro e Business do NexusDesk.",
+};
 
 export default function PricingPage() {
   return (
@@ -13,8 +19,8 @@ export default function PricingPage() {
         </div>
         <PlanComparison />
         <div className="mt-10 flex gap-3">
-          <Button className="bg-cyan-300 text-slate-950 hover:bg-cyan-200"><Link href="/register">Comecar gratis</Link></Button>
-          <Button variant="outline"><Link href="/api/demo">Ver demo</Link></Button>
+          <Button render={<Link href="/register" />} className="bg-cyan-300 text-slate-950 hover:bg-cyan-200">Começar grátis</Button>
+          <Button render={<Link href="/api/demo" />} variant="outline">Ver demonstração</Button>
         </div>
       </div>
     </main>

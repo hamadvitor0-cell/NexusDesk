@@ -58,11 +58,11 @@ export function ProjectForm() {
     <Card className="border-white/10 bg-card/80">
       <CardHeader>
         <CardTitle>Novo projeto</CardTitle>
-        <CardDescription>Crie um projeto com status, cor e descricao.</CardDescription>
+        <CardDescription>Crie um projeto com status, cor e descrição.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
         <Input placeholder="Nome do projeto" />
-        <Textarea placeholder="Descricao" />
+        <Textarea placeholder="Descrição" />
         <Select defaultValue="ACTIVE">
           <SelectTrigger>
             <SelectValue placeholder="Status" />
@@ -71,7 +71,7 @@ export function ProjectForm() {
             <SelectGroup>
               <SelectItem value="ACTIVE">Ativo</SelectItem>
               <SelectItem value="PAUSED">Pausado</SelectItem>
-              <SelectItem value="COMPLETED">Concluido</SelectItem>
+              <SelectItem value="COMPLETED">Concluído</SelectItem>
               <SelectItem value="ARCHIVED">Arquivado</SelectItem>
             </SelectGroup>
           </SelectContent>
@@ -114,7 +114,7 @@ export function ProjectDetail({ project = demoProjects[0] }: { project?: Project
         <CardHeader>
           <div className="flex items-center justify-between gap-3">
             <ProjectStatusBadge status={project.status} />
-            <ConfirmDialog title="Arquivar projeto" description="O projeto ficara fora das listas ativas, mas os dados serao preservados.">
+            <ConfirmDialog title="Arquivar projeto" description="O projeto ficará fora das listas ativas, mas os dados serão preservados.">
               <Button variant="outline" size="sm">
                 <Archive data-icon="inline-start" />
                 Arquivar
@@ -127,7 +127,7 @@ export function ProjectDetail({ project = demoProjects[0] }: { project?: Project
         <CardContent className="grid gap-5">
           <ProjectProgress value={project.progress} />
           <div className="grid gap-3 md:grid-cols-3">
-            {["Backlog", "Em progresso", "Concluido"].map((label, index) => (
+            {["Backlog", "Em progresso", "Concluído"].map((label, index) => (
               <div key={label} className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
                 <p className="text-2xl font-semibold">{[6, 9, 13][index]}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{label}</p>

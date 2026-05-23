@@ -29,6 +29,6 @@ export function canMutateCoreEntity(role: WorkspaceRole) {
 
 export function assertWorkspaceAccess(isMember: boolean) {
   if (!isMember) {
-    throw new Error("Voce nao tem acesso a este workspace.");
+    throw new Error("Você não tem acesso a este workspace.");
   }
 }

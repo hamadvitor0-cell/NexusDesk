@@ -10,7 +10,7 @@ export default function WorkspacesPage() {
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <h1 className="text-4xl font-semibold tracking-tight">Workspaces</h1>
-            <p className="mt-3 text-muted-foreground">Escolha ou crie um workspace isolado para sua operacao.</p>
+            <p className="mt-3 text-muted-foreground">Escolha ou crie um workspace isolado para sua operação.</p>
           </div>
           <Button className="bg-cyan-300 text-slate-950 hover:bg-cyan-200"><Link href="/app/workspaces/new">Novo workspace</Link></Button>
         </div>

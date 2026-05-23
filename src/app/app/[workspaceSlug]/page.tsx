@@ -5,11 +5,11 @@ export default async function WorkspaceDashboardPage({ params }: { params: Promi
   const { workspaceSlug } = await params;
   return (
     <div>
-      <PageHeader title="Dashboard" description="Visao geral do workspace com projetos, tarefas, tickets, documentos, atividades e uso do plano." />
+      <PageHeader title="Dashboard" description="Visão geral do workspace com projetos, tarefas, tickets, documentos, atividades e uso do plano." />
       <div className="grid gap-6">
         <DashboardStats />
         <section>
-          <SectionHeader title="Atalhos rapidos" description="Crie ou acesse os principais modulos." />
+          <SectionHeader title="Atalhos rápidos" description="Crie ou acesse os principais módulos." />
           <QuickActions workspaceSlug={workspaceSlug} />
         </section>
         <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">

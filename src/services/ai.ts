@@ -6,7 +6,7 @@ export function generateMockAiResponse(prompt: string) {
     summary: `Transformei "${normalized}" em um plano acionavel para o workspace.`,
     items: [
       "Criar layout da landing page",
-      "Configurar autenticacao",
+      "Configurar autenticação",
       "Criar dashboard",
       "Integrar checkout",
       "Testar responsividade",

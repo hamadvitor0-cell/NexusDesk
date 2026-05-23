@@ -65,7 +65,7 @@ export function AppSidebar({ workspace, user, demoMode }: { workspace: Workspace
       </Link>
       <WorkspaceSwitcher workspace={workspace} />
       {demoMode ? (
-        <Badge className="mt-3 w-fit rounded-md border-cyan-400/30 bg-cyan-400/10 text-cyan-100" variant="outline">Modo demonstracao</Badge>
+        <Badge className="mt-3 w-fit rounded-md border-cyan-400/30 bg-cyan-400/10 text-cyan-100" variant="outline">Modo demonstração</Badge>
       ) : null}
       <nav className="mt-6 flex flex-1 flex-col gap-1">
         {navItems.map((item) => {
@@ -128,7 +128,7 @@ export function MobileSidebar({ workspace, user, demoMode }: { workspace: Worksp
         <Lucide.Menu />
       </SheetTrigger>
       <SheetContent side="left" className="w-80 border-white/10 bg-background p-0">
-        <SheetTitle className="sr-only">Navegacao</SheetTitle>
+        <SheetTitle className="sr-only">Navegação</SheetTitle>
         <div className="h-full p-4">
           <AppSidebarInline workspace={workspace} user={user} demoMode={demoMode} />
         </div>
@@ -150,7 +150,7 @@ function AppSidebarInline({ workspace, user, demoMode }: { workspace: Workspace;
           <p className="text-xs text-muted-foreground">{workspace.name}</p>
         </div>
       </div>
-      {demoMode ? <Badge className="mb-3 w-fit rounded-md border-cyan-400/30 bg-cyan-400/10 text-cyan-100" variant="outline">Modo demonstracao</Badge> : null}
+      {demoMode ? <Badge className="mb-3 w-fit rounded-md border-cyan-400/30 bg-cyan-400/10 text-cyan-100" variant="outline">Modo demonstração</Badge> : null}
       <nav className="flex flex-1 flex-col gap-1">
         {navItems.map((item) => (
           <Link key={item.label} href={item.href ? `${base}/${item.href}` : base} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-muted-foreground hover:bg-white/[0.05] hover:text-foreground">
@@ -241,7 +241,7 @@ export function CommandMenu({ workspace }: { workspace: Workspace }) {
       ["Criar documento", "FileText", `/app/${workspace.slug}/documents`],
       ["Criar ticket", "LifeBuoy", `/app/${workspace.slug}/tickets`],
       ["Trocar workspace", "ChevronsUpDown", "/app/workspaces"],
-      ["Abrir configuracoes", "Settings", `/app/${workspace.slug}/settings`],
+      ["Abrir configurações", "Settings", `/app/${workspace.slug}/settings`],
       ["Abrir assistente de IA", "Sparkles", `/app/${workspace.slug}/ai`],
     ],
     [workspace.slug],
@@ -262,11 +262,11 @@ export function CommandMenu({ workspace }: { workspace: Workspace }) {
           <div className="w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-[#0B0F19] shadow-2xl shadow-cyan-950/40" onMouseDown={(event) => event.stopPropagation()}>
             <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
               <Lucide.Search className="size-4 text-muted-foreground" />
-              <input autoFocus className="h-10 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground" placeholder="Busque tarefas, documentos, tickets, clientes ou acoes..." />
+              <input autoFocus className="h-10 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground" placeholder="Busque tarefas, documentos, tickets, clientes ou ações..." />
               <kbd className="rounded border border-white/10 bg-white/[0.06] px-2 py-1 text-xs text-muted-foreground">Esc</kbd>
             </div>
             <div className="grid gap-2 p-2">
-              <p className="px-3 py-2 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Acoes rapidas</p>
+              <p className="px-3 py-2 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Ações rápidas</p>
               {actions.map(([label, icon, href]) => (
                 <button
                   key={label}
@@ -308,7 +308,7 @@ function NotificationButton() {
           <Lucide.Bell />
           <span className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-cyan-300 text-[11px] font-semibold text-slate-950">{unread}</span>
       </TooltipTrigger>
-      <TooltipContent>Notificacoes recentes</TooltipContent>
+      <TooltipContent>Notificações recentes</TooltipContent>
     </Tooltip>
   );
 }
@@ -328,7 +328,7 @@ export function UserMenu({ user }: { user: UserProfile }) {
           <span className="block text-xs font-normal text-muted-foreground">{user.email}</span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem render={<Link href="/app/agencia-nexus/settings" />}>Preferencias</DropdownMenuItem>
+        <DropdownMenuItem render={<Link href="/app/agencia-nexus/settings" />}>Preferências</DropdownMenuItem>
         <DropdownMenuItem onClick={() => document.documentElement.classList.toggle("dark")}>Alternar tema</DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem render={<Link href="/login" />}>Sair</DropdownMenuItem>

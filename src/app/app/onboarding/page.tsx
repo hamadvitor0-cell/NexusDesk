@@ -15,17 +15,17 @@ export default function OnboardingPage() {
         </div>
         <form action={createWorkspaceAction} className="grid gap-6">
           <Card className="border-white/10 bg-card/80">
-            <CardHeader><CardTitle>1. Criar workspace</CardTitle><CardDescription>Nome, slug e descricao opcional.</CardDescription></CardHeader>
+            <CardHeader><CardTitle>1. Criar workspace</CardTitle><CardDescription>Nome, slug e descrição opcional.</CardDescription></CardHeader>
             <CardContent className="grid gap-4">
-              <div className="grid gap-2"><Label>Nome do workspace</Label><Input name="name" defaultValue="Agencia Nexus" /></div>
+              <div className="grid gap-2"><Label>Nome do workspace</Label><Input name="name" defaultValue="Agência Nexus" /></div>
               <div className="grid gap-2"><Label>Slug</Label><Input name="slug" defaultValue="agencia-nexus" /></div>
-              <div className="grid gap-2"><Label>Descricao</Label><Textarea name="description" defaultValue="Workspace para centralizar operacao, suporte e projetos." /></div>
+              <div className="grid gap-2"><Label>Descrição</Label><Textarea name="description" defaultValue="Workspace para centralizar operação, suporte e projetos." /></div>
             </CardContent>
           </Card>
           <Card className="border-white/10 bg-card/80">
             <CardHeader><CardTitle>2. Objetivo principal</CardTitle><CardDescription>Escolha o foco inicial.</CardDescription></CardHeader>
             <CardContent className="grid gap-3 md:grid-cols-5">
-              {["Gerenciar projetos", "Organizar suporte", "Criar documentacao interna", "Controlar clientes", "Tudo em um so lugar"].map((goal) => (
+              {["Gerenciar projetos", "Organizar suporte", "Criar documentação interna", "Controlar clientes", "Tudo em um só lugar"].map((goal) => (
                 <label key={goal} className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm hover:border-cyan-300/25">
                   <input name="goal" type="radio" value={goal} className="sr-only" />
                   {goal}
@@ -37,7 +37,7 @@ export default function OnboardingPage() {
             <CardHeader><CardTitle>3. Primeiro projeto opcional</CardTitle><CardDescription>Pode ser alterado depois.</CardDescription></CardHeader>
             <CardContent className="grid gap-4">
               <Input name="projectName" placeholder="Nome do projeto" />
-              <Textarea name="projectDescription" placeholder="Descricao" />
+              <Textarea name="projectDescription" placeholder="Descrição" />
             </CardContent>
           </Card>
           <div className="flex justify-end">

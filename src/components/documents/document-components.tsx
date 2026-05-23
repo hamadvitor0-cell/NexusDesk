@@ -31,7 +31,7 @@ export function DocumentCard({ document, workspaceSlug }: { document: DocumentIt
 
 export function DocumentList({ workspaceSlug, documents = demoDocuments }: { workspaceSlug: string; documents?: DocumentItem[] }) {
   if (!documents.length) {
-    return <EmptyState title="Voce ainda nao criou nenhum documento." description="Crie seu primeiro documento para organizar processos, decisoes e conhecimento do time." />;
+    return <EmptyState title="Você ainda não criou nenhum documento." description="Crie seu primeiro documento para organizar processos, decisões e conhecimento do time." />;
   }
   return (
     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -60,7 +60,7 @@ export function DocumentSidebar({ documents = demoDocuments }: { documents?: Doc
 }
 
 export function DocumentEditor({ document = demoDocuments[0] }: { document?: DocumentItem }) {
-  const [content, setContent] = useState(`# ${document.title}\n\n${document.excerpt}\n\n## Contexto\n\nEscreva aqui processos, decisoes, checklists e referencias do time.\n\n## Proximos passos\n\n- Definir responsaveis\n- Registrar decisoes\n- Compartilhar com o workspace`);
+  const [content, setContent] = useState(`# ${document.title}\n\n${document.excerpt}\n\n## Contexto\n\nEscreva aqui processos, decisões, checklists e referências do time.\n\n## Próximos passos\n\n- Definir responsáveis\n- Registrar decisões\n- Compartilhar com o workspace`);
   const [saved, setSaved] = useState(true);
 
   return (
@@ -71,7 +71,7 @@ export function DocumentEditor({ document = demoDocuments[0] }: { document?: Doc
           <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
             <span>{document.updatedAt}</span>
             <span>·</span>
-            <span>{saved ? "Salvo" : "Alteracoes nao salvas"}</span>
+            <span>{saved ? "Salvo" : "Alterações não salvas"}</span>
           </div>
         </CardHeader>
         <CardContent className="p-0">
@@ -114,7 +114,7 @@ export function DocumentsPageContent({ workspaceSlug }: { workspaceSlug: string 
       <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
         <div className="mb-4 flex items-center gap-2 text-sm text-muted-foreground">
           <Search className="size-4" />
-          Documentos recentes, fixados e pesquisaveis
+          Documentos recentes, fixados e pesquisáveis
         </div>
         <DocumentList workspaceSlug={workspaceSlug} />
       </div>

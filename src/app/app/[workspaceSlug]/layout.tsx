@@ -19,7 +19,7 @@ export default async function WorkspaceLayout({
   const user = session?.user
     ? {
         id: session.user.id,
-        name: session.user.name ?? "Usuario NexusDesk",
+        name: session.user.name ?? "Usuário NexusDesk",
         email: session.user.email ?? "usuario@nexusdesk.app",
         image: session.user.image ?? undefined,
         role: "OWNER" as const,

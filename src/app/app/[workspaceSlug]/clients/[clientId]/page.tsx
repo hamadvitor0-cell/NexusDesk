@@ -7,7 +7,7 @@ export default async function ClientDetailPage({ params }: { params: Promise<{ c
   const client = demoClients.find((item) => item.id === clientId) ?? demoClients[0];
   return (
     <>
-      <PageHeader title={client.companyName} description="Perfil do cliente com contatos, observacoes e timeline de interacoes." />
+      <PageHeader title={client.companyName} description="Perfil do cliente com contatos, observações e timeline de interações." />
       <ClientProfile client={client} />
     </>
   );

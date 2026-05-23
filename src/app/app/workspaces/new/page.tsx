@@ -14,7 +14,7 @@ export default function NewWorkspacePage() {
           <form action={createWorkspaceAction} className="grid gap-4">
             <div className="grid gap-2"><Label>Nome</Label><Input name="name" required /></div>
             <div className="grid gap-2"><Label>Slug</Label><Input name="slug" required /></div>
-            <div className="grid gap-2"><Label>Descricao</Label><Textarea name="description" /></div>
+            <div className="grid gap-2"><Label>Descrição</Label><Textarea name="description" /></div>
             <Button className="bg-cyan-300 text-slate-950 hover:bg-cyan-200">Criar workspace</Button>
           </form>
         </CardContent>

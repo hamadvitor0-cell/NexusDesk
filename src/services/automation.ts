@@ -5,11 +5,11 @@ export function shouldNotifyAdminForUrgentTicket(priority: TicketPriority) {
 }
 
 export function shouldCreateDueDateNotification(dueDateLabel: string) {
-  return ["Hoje", "Amanha"].includes(dueDateLabel);
+  return ["Hoje", "Amanhã"].includes(dueDateLabel);
 }
 
 export function completionActivity(title: string) {
-  return `Tarefa ${title} foi concluida e registrada no historico.`;
+  return `Tarefa ${title} foi concluída e registrada no histórico.`;
 }
 
 export function priorityWeight(priority: TaskPriority | TicketPriority) {

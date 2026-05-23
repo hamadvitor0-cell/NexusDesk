@@ -7,7 +7,7 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ t
   const ticket = demoTickets.find((item) => item.id === ticketId) ?? demoTickets[0];
   return (
     <>
-      <PageHeader title={ticket.title} description="Detalhe do ticket com comentarios, cliente, prioridade e assistente de IA mockado." />
+      <PageHeader title={ticket.title} description="Detalhe do ticket com comentários, cliente, prioridade e assistente de IA mockado." />
       <TicketDetailPanel ticket={ticket} />
     </>
   );

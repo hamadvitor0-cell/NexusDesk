@@ -11,7 +11,7 @@ import { demoMembers } from "@/lib/demo-data";
 export default function MembersPage() {
   return (
     <>
-      <PageHeader title="Membros e permissoes" description="Convide pessoas, altere cargos e bloqueie acoes conforme permissao." />
+      <PageHeader title="Membros e permissões" description="Convide pessoas, altere cargos e bloqueie ações conforme permissão." />
       <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
         <DataTable
           title="Membros ativos"
@@ -26,7 +26,7 @@ export default function MembersPage() {
         <Card className="border-white/10 bg-card/80">
           <CardHeader>
             <CardTitle>Convidar membro</CardTitle>
-            <CardDescription>Envio real de email preparado para integracao futura.</CardDescription>
+            <CardDescription>Envio real de email preparado para integração futura.</CardDescription>
           </CardHeader>
           <CardContent className="grid gap-4">
             <AvatarGroup users={demoMembers} />

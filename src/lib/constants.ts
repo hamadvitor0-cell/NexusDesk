@@ -3,8 +3,8 @@ import type { ProjectStatus, TaskPriority, TaskStatus, TicketPriority, TicketSta
 export const appConfig = {
   name: "NexusDesk",
   slogan: "O sistema operacional moderno para times produtivos.",
-  description: "Gerencie tarefas, documentos, tickets, clientes e automacoes em um unico workspace inteligente.",
-  publicUrl: "https://nexusdesk.vercel.app",
+  description: "Gerencie tarefas, documentos, tickets, clientes e automações em um único workspace inteligente.",
+  publicUrl: "https://nexusdesk-app.vercel.app",
 };
 
 export const workspaceRoles: Record<WorkspaceRole, string> = {
@@ -17,7 +17,7 @@ export const workspaceRoles: Record<WorkspaceRole, string> = {
 export const projectStatusLabels: Record<ProjectStatus, string> = {
   ACTIVE: "Ativo",
   PAUSED: "Pausado",
-  COMPLETED: "Concluido",
+  COMPLETED: "Concluído",
   ARCHIVED: "Arquivado",
 };
 
@@ -25,8 +25,8 @@ export const taskStatusLabels: Record<TaskStatus, string> = {
   BACKLOG: "Backlog",
   TODO: "A fazer",
   IN_PROGRESS: "Em progresso",
-  IN_REVIEW: "Revisao",
-  DONE: "Concluido",
+  IN_REVIEW: "Revisão",
+  DONE: "Concluído",
   CANCELED: "Cancelado",
 };
 
@@ -40,7 +40,7 @@ export const ticketStatusLabels: Record<TicketStatus, string> = {
 
 export const priorityLabels: Record<TaskPriority | TicketPriority, string> = {
   LOW: "Baixa",
-  MEDIUM: "Media",
+  MEDIUM: "Média",
   HIGH: "Alta",
   URGENT: "Urgente",
 };
@@ -56,15 +56,15 @@ export const pricingPlans = [
   {
     name: "Pro",
     price: "R$39",
-    description: "Para freelancers, agencias e times que operam todos os dias.",
-    features: ["5 workspaces", "10 membros por workspace", "Projetos ilimitados", "IA basica", "Upload de arquivos"],
+    description: "Para freelancers, agências e times que operam todos os dias.",
+    features: ["5 workspaces", "10 membros por workspace", "Projetos ilimitados", "IA básica", "Upload de arquivos"],
     highlighted: true,
   },
   {
     name: "Business",
     price: "R$99",
-    description: "Para times que precisam de escala, automacoes e suporte prioritario.",
-    features: ["Workspaces ilimitados", "Membros ilimitados", "IA avancada", "Automacoes", "Relatorios"],
+    description: "Para times que precisam de escala, automações e suporte prioritário.",
+    features: ["Workspaces ilimitados", "Membros ilimitados", "IA avançada", "Automações", "Relatórios"],
     highlighted: false,
   },
 ];
@@ -79,6 +79,6 @@ export const navItems = [
   { label: "Arquivos", href: "files", icon: "Paperclip" },
   { label: "IA", href: "ai", icon: "Sparkles" },
   { label: "Atividades", href: "activity", icon: "History" },
-  { label: "Notificacoes", href: "notifications", icon: "Bell" },
-  { label: "Configuracoes", href: "settings", icon: "Settings" },
+  { label: "Notificações", href: "notifications", icon: "Bell" },
+  { label: "Configurações", href: "settings", icon: "Settings" },
 ];

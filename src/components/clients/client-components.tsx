@@ -15,7 +15,7 @@ export function ClientTable({ workspaceSlug, clients = demoClients }: { workspac
   return (
     <DataTable
       title="Clientes"
-      description="Mini CRM com historico, tickets e observacoes."
+      description="Mini CRM com histórico, tickets e observações."
       columns={["Cliente", "Email", "Telefone", "Saude", "Tickets", ""]}
       rows={clients.map((client) => [
         <span key="name" className="font-medium">{client.companyName}</span>,
@@ -34,7 +34,7 @@ export function ClientForm() {
     <Card className="border-white/10 bg-card/80">
       <CardHeader>
         <CardTitle>Novo cliente</CardTitle>
-        <CardDescription>Cadastro com contato, empresa e observacoes.</CardDescription>
+        <CardDescription>Cadastro com contato, empresa e observações.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
         <Input placeholder="Nome do cliente" />
@@ -43,7 +43,7 @@ export function ClientForm() {
           <Input placeholder="Email" />
           <Input placeholder="Telefone" />
         </div>
-        <Textarea placeholder="Observacoes" />
+        <Textarea placeholder="Observações" />
         <Button className="bg-cyan-300 text-slate-950 hover:bg-cyan-200"><Plus data-icon="inline-start" /> Salvar cliente</Button>
       </CardContent>
     </Card>
@@ -55,7 +55,7 @@ export function ClientTimeline() {
     <Card className="border-white/10 bg-card/80">
       <CardHeader>
         <CardTitle>Timeline do cliente</CardTitle>
-        <CardDescription>Historico de tickets, projetos e notas.</CardDescription>
+        <CardDescription>Histórico de tickets, projetos e notas.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
         {demoActivities.slice(0, 4).map((activity) => (

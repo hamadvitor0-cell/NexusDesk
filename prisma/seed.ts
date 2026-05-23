@@ -68,7 +68,7 @@ async function main() {
     where: { slug: "agencia-nexus" },
     update: {},
     create: {
-      name: "Agencia Nexus",
+      name: "Agência Nexus",
       slug: "agencia-nexus",
       description: "Workspace seed para demonstrar projetos, suporte, documentos e CRM.",
       ownerId: user.id,
@@ -87,7 +87,7 @@ async function main() {
     },
   });
 
-  const projectNames = ["Redesign do site", "Plataforma interna", "Campanha de lancamento"];
+  const projectNames = ["Redesign do site", "Plataforma interna", "Campanha de lançamento"];
   const projects = await Promise.all(
     projectNames.map((name, index) =>
       prisma.project.upsert({
@@ -108,11 +108,11 @@ async function main() {
 
   const taskTitles = [
     "Criar landing page",
-    "Configurar autenticacao",
+    "Configurar autenticação",
     "Criar dashboard",
     "Implementar Kanban",
     "Revisar responsividade",
-    "Criar documentacao inicial",
+    "Criar documentação inicial",
     "Configurar deploy na Vercel",
   ];
 
@@ -143,7 +143,7 @@ async function main() {
     ),
   );
 
-  const documentTitles = ["Guia de onboarding", "Roadmap do produto", "Processo de suporte", "Guia de boas praticas"];
+  const documentTitles = ["Guia de onboarding", "Roadmap do produto", "Processo de suporte", "Guia de boas práticas"];
   await Promise.all(
     documentTitles.map((title, index) =>
       prisma.document.upsert({
@@ -153,7 +153,7 @@ async function main() {
           id: `seed-document-${index + 1}`,
           workspaceId: workspace.id,
           title,
-          content: "Documento interno criado para o seed do NexusDesk.\n\nUse este espaco para processos, decisoes e contexto do time.",
+          content: "Documento interno criado para o seed do NexusDesk.\n\nUse este espaço para processos, decisões e contexto do time.",
           icon: ["BookOpen", "Map", "Headphones", "ShieldCheck"][index],
           isPinned: index < 2,
           createdById: user.id,
@@ -181,7 +181,7 @@ async function main() {
     ),
   );
 
-  const ticketTitles = ["Erro no login", "Duvida sobre cobranca", "Solicitacao de nova feature", "Problema ao anexar arquivo"];
+  const ticketTitles = ["Erro no login", "Dúvida sobre cobrança", "Solicitação de nova feature", "Problema ao anexar arquivo"];
   await Promise.all(
     ticketTitles.map((title, index) =>
       prisma.ticket.upsert({
@@ -192,7 +192,7 @@ async function main() {
           workspaceId: workspace.id,
           clientId: clients[index % clients.length].id,
           title,
-          description: "Ticket seed com status, prioridade e responsavel.",
+          description: "Ticket seed com status, prioridade e responsável.",
           status: ["OPEN", "IN_PROGRESS", "WAITING_CUSTOMER", "RESOLVED"][index] as never,
           priority: ["URGENT", "MEDIUM", "HIGH", "LOW"][index] as never,
           assigneeId: user.id,
@@ -215,10 +215,10 @@ async function main() {
 
   await prisma.notification.createMany({
     data: [
-      { workspaceId: workspace.id, userId: user.id, title: "Voce foi atribuido a uma tarefa", message: "Criar dashboard esta aguardando sua revisao.", type: "TASK_ASSIGNED" },
+      { workspaceId: workspace.id, userId: user.id, title: "Você foi atribuído a uma tarefa", message: "Criar dashboard está aguardando sua revisão.", type: "TASK_ASSIGNED" },
       { workspaceId: workspace.id, userId: user.id, title: "Novo ticket urgente", message: "Erro no login foi marcado como urgente.", type: "TICKET_ASSIGNED" },
-      { workspaceId: workspace.id, userId: user.id, title: "Documento atualizado", message: "Roadmap do produto recebeu uma nova versao.", type: "SYSTEM" },
-      { workspaceId: workspace.id, userId: user.id, title: "Novo comentario mencionando voce", message: "@Vitor pode revisar este ticket?", type: "COMMENT_MENTION" },
+      { workspaceId: workspace.id, userId: user.id, title: "Documento atualizado", message: "Roadmap do produto recebeu uma nova versão.", type: "SYSTEM" },
+      { workspaceId: workspace.id, userId: user.id, title: "Novo comentário mencionando você", message: "@Vitor pode revisar este ticket?", type: "COMMENT_MENTION" },
     ],
     skipDuplicates: true,
   });

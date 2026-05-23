@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const loginSchema = z.object({
-  email: z.string().email("Informe um email valido."),
+  email: z.string().email("Informe um email válido."),
   password: z.string().min(6, "A senha precisa ter pelo menos 6 caracteres."),
 });
 
@@ -14,7 +14,7 @@ export const workspaceSchema = z.object({
   slug: z
     .string()
     .min(3, "O slug precisa ter pelo menos 3 caracteres.")
-    .regex(/^[a-z0-9-]+$/, "Use apenas letras minusculas, numeros e hifens."),
+    .regex(/^[a-z0-9-]+$/, "Use apenas letras minúsculas, números e hifens."),
   description: z.string().max(180).optional(),
 });
 

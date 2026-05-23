@@ -5,7 +5,7 @@ export default async function DocumentsPage({ params }: { params: Promise<{ work
   const { workspaceSlug } = await params;
   return (
     <>
-      <PageHeader title="Documentos" description="Area tipo Notion simplificado para processos, decisoes e conhecimento interno." />
+      <PageHeader title="Documentos" description="Área tipo Notion simplificado para processos, decisões e conhecimento interno." />
       <DocumentsPageContent workspaceSlug={workspaceSlug} />
     </>
   );

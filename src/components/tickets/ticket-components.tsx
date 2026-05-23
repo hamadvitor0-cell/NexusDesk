@@ -43,7 +43,7 @@ export function TicketTable({ tickets = demoTickets }: { tickets?: Ticket[] }) {
   return (
     <DataTable
       title="Tickets"
-      description="Suporte com status, prioridade, cliente e responsavel."
+      description="Suporte com status, prioridade, cliente e responsável."
       columns={["Ticket", "Cliente", "Status", "Prioridade", "Responsavel", "Atualizado"]}
       rows={tickets.map((ticket) => [
         <span key="title" className="font-medium">{ticket.title}</span>,
@@ -62,11 +62,11 @@ export function TicketForm() {
     <Card className="border-white/10 bg-card/80">
       <CardHeader>
         <CardTitle>Novo ticket</CardTitle>
-        <CardDescription>Registre cliente, prioridade e responsavel.</CardDescription>
+        <CardDescription>Registre cliente, prioridade e responsável.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
         <Input placeholder="Titulo do ticket" />
-        <Textarea placeholder="Descricao" />
+        <Textarea placeholder="Descrição" />
         <div className="grid gap-3 md:grid-cols-2">
           <Select defaultValue="OPEN">
             <SelectTrigger><SelectValue /></SelectTrigger>
@@ -84,7 +84,7 @@ export function TicketForm() {
             <SelectContent>
               <SelectGroup>
                 <SelectItem value="LOW">Baixa</SelectItem>
-                <SelectItem value="MEDIUM">Media</SelectItem>
+                <SelectItem value="MEDIUM">Média</SelectItem>
                 <SelectItem value="HIGH">Alta</SelectItem>
                 <SelectItem value="URGENT">Urgente</SelectItem>
               </SelectGroup>
@@ -102,10 +102,10 @@ export function TicketComments() {
     <Card className="border-white/10 bg-card/80">
       <CardHeader>
         <CardTitle>Comentarios do ticket</CardTitle>
-        <CardDescription>Separe comentarios internos de respostas publicas.</CardDescription>
+        <CardDescription>Separe comentários internos de respostas públicas.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
-        {["Investigando logs de autenticacao.", "Cliente recebeu retorno inicial."].map((comment, index) => (
+        {["Investigando logs de autenticação.", "Cliente recebeu retorno inicial."].map((comment, index) => (
           <div key={comment} className="flex gap-3">
             <Avatar className="size-8">
               <AvatarImage src={demoMembers[index].image} alt={demoMembers[index].name} />
@@ -113,14 +113,14 @@ export function TicketComments() {
             </Avatar>
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-sm">
               <p>{comment}</p>
-              <p className="mt-1 text-xs text-muted-foreground">{index === 0 ? "Interno" : "Publico"} · ha {index + 1}h</p>
+              <p className="mt-1 text-xs text-muted-foreground">{index === 0 ? "Interno" : "Público"} · há {index + 1}h</p>
             </div>
           </div>
         ))}
         <Textarea placeholder="Escreva uma resposta ou nota interna..." />
         <div className="flex justify-end gap-2">
           <Button variant="outline" size="sm"><Bot data-icon="inline-start" /> Gerar resposta</Button>
-          <Button size="sm"><MessageSquare data-icon="inline-start" /> Enviar comentario</Button>
+          <Button size="sm"><MessageSquare data-icon="inline-start" /> Enviar comentário</Button>
         </div>
       </CardContent>
     </Card>
@@ -162,10 +162,10 @@ export function TicketDetailPanel({ ticket = demoTickets[0] }: { ticket?: Ticket
       <Card className="h-fit border-cyan-400/20 bg-cyan-400/[0.06]">
         <CardHeader>
           <CardTitle className="flex items-center gap-2"><Sparkles className="size-5 text-cyan-200" /> IA para suporte</CardTitle>
-          <CardDescription>Resposta mockada pronta para futura integracao OpenAI/Gemini/OpenRouter.</CardDescription>
+          <CardDescription>Resposta mockada pronta para futura integração OpenAI/Gemini/OpenRouter.</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-3 text-sm text-muted-foreground">
-          <p>Resumo: cliente encontra loop no login social. Verificar callback URL e sessao.</p>
+          <p>Resumo: cliente encontra loop no login social. Verificar callback URL e sessão.</p>
           <Button className="bg-cyan-300 text-slate-950 hover:bg-cyan-200">Gerar resposta para cliente</Button>
         </CardContent>
       </Card>

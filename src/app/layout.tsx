@@ -14,11 +14,31 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://nexusdesk-app.vercel.app"),
   title: {
-    default: "NexusDesk",
+    default: "NexusDesk - O sistema operacional moderno para times produtivos",
     template: "%s | NexusDesk",
   },
-  description: "O sistema operacional moderno para times produtivos.",
+  description: "Gerencie tarefas, documentos, tickets, clientes e automações em um único workspace inteligente.",
+  applicationName: "NexusDesk",
+  keywords: ["SaaS", "gestão de projetos", "tarefas", "tickets", "CRM", "workspace", "NexusDesk"],
+  authors: [{ name: "NexusDesk" }],
+  openGraph: {
+    title: "NexusDesk",
+    description: "O sistema operacional moderno para equipes que querem executar melhor.",
+    url: "https://nexusdesk-app.vercel.app",
+    siteName: "NexusDesk",
+    locale: "pt_BR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NexusDesk",
+    description: "Centralize tarefas, documentos, tickets, clientes e automações em um único workspace.",
+  },
+  icons: {
+    icon: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({

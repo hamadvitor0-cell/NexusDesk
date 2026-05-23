@@ -107,7 +107,7 @@ export function TaskTable({ tasks = demoTasks }: { tasks?: Task[] }) {
   return (
     <DataTable
       title="Tabela de tarefas"
-      description="Busca, status, responsavel, prioridade e prazo."
+      description="Busca, status, responsável, prioridade e prazo."
       columns={["Tarefa", "Projeto", "Status", "Prioridade", "Responsavel", "Prazo"]}
       rows={tasks.map((task) => [
         <span key="title" className="font-medium">{task.title}</span>,
@@ -153,14 +153,14 @@ export function TaskForm() {
       </CardHeader>
       <CardContent className="grid gap-4">
         <Input placeholder="Titulo da tarefa" />
-        <Textarea placeholder="Descricao" />
+        <Textarea placeholder="Descrição" />
         <div className="grid gap-3 md:grid-cols-2">
           <Select defaultValue="MEDIUM">
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectGroup>
                 <SelectItem value="LOW">Baixa</SelectItem>
-                <SelectItem value="MEDIUM">Media</SelectItem>
+                <SelectItem value="MEDIUM">Média</SelectItem>
                 <SelectItem value="HIGH">Alta</SelectItem>
                 <SelectItem value="URGENT">Urgente</SelectItem>
               </SelectGroup>
@@ -173,7 +173,7 @@ export function TaskForm() {
                 <SelectItem value="BACKLOG">Backlog</SelectItem>
                 <SelectItem value="TODO">A fazer</SelectItem>
                 <SelectItem value="IN_PROGRESS">Em progresso</SelectItem>
-                <SelectItem value="IN_REVIEW">Revisao</SelectItem>
+                <SelectItem value="IN_REVIEW">Revisão</SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>
@@ -195,7 +195,7 @@ export function TaskChecklist({ task = demoTasks[0] }: { task?: Task }) {
     <Card className="border-white/10 bg-card/80">
       <CardHeader>
         <CardTitle>Checklist</CardTitle>
-        <CardDescription>{complete}/{items.length} itens concluidos</CardDescription>
+        <CardDescription>{complete}/{items.length} itens concluídos</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-3">
         {items.map((item, index) => (
@@ -214,7 +214,7 @@ export function TaskComments() {
     <Card className="border-white/10 bg-card/80">
       <CardHeader>
         <CardTitle>Comentarios</CardTitle>
-        <CardDescription>Menções com @ geram notificacoes.</CardDescription>
+        <CardDescription>Menções com @ geram notificações.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
         {[" @Vitor pode revisar o fluxo mobile?", "Checklist atualizado com o deploy."].map((content, index) => (
@@ -229,7 +229,7 @@ export function TaskComments() {
             </div>
           </div>
         ))}
-        <Textarea placeholder="Escreva um comentario..." />
+        <Textarea placeholder="Escreva um comentário..." />
         <div className="flex justify-end gap-2">
           <Button variant="outline" size="sm"><Paperclip data-icon="inline-start" /> Anexar</Button>
           <Button size="sm"><MessageCircle data-icon="inline-start" /> Comentar</Button>

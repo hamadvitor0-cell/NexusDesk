@@ -5,7 +5,7 @@ export default async function ClientsPage({ params }: { params: Promise<{ worksp
   const { workspaceSlug } = await params;
   return (
     <>
-      <PageHeader title="Clientes" description="Mini CRM com contatos, saude da conta, tickets vinculados e timeline." />
+      <PageHeader title="Clientes" description="Mini CRM com contatos, saúde da conta, tickets vinculados e timeline." />
       <ClientsPageContent workspaceSlug={workspaceSlug} />
     </>
   );

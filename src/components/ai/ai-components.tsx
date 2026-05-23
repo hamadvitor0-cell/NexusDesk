@@ -10,7 +10,7 @@ import { generateMockAiResponse } from "@/services/ai";
 export function AIQuickActions({ onPick }: { onPick?: (prompt: string) => void }) {
   const actions = [
     ["Transformar em tarefas", "Preciso criar uma landing page com login, dashboard e pagamento.", <ListChecks key="tasks" className="size-4" />],
-    ["Resumir ticket", "Resuma o ticket de erro no login e sugira proximos passos.", <MessageSquare key="ticket" className="size-4" />],
+    ["Resumir ticket", "Resuma o ticket de erro no login e sugira próximos passos.", <MessageSquare key="ticket" className="size-4" />],
     ["Gerar resposta", "Gere uma resposta educada para o cliente sobre instabilidade no upload.", <Bot key="bot" className="size-4" />],
     ["Criar checklist", "Crie um checklist para publicar uma nova feature.", <CheckCircle2 key="check" className="size-4" />],
     ["Gerar briefing", "Gere um briefing para projeto de redesign B2B.", <FileText key="briefing" className="size-4" />],
@@ -90,7 +90,7 @@ export function AIAssistantPanel() {
       <div className="grid gap-4 md:grid-cols-3">
         <AISuggestionCard title="Prioridade sugerida" description="Tickets com impacto em login recebem peso urgente e notificam administradores." />
         <AISuggestionCard title="Checklist inteligente" description="A IA pode transformar descricoes vagas em passos revisaveis." />
-        <AISuggestionCard title="Resumo executivo" description="Documentos e historicos podem virar briefs para tomada de decisao." />
+        <AISuggestionCard title="Resumo executivo" description="Documentos e históricos podem virar briefs para tomada de decisão." />
       </div>
     </div>
   );

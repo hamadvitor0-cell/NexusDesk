@@ -8,7 +8,7 @@ const globalForPrisma = globalThis as unknown as {
 export function getPrisma() {
   if (!globalForPrisma.prisma) {
     if (!process.env.DATABASE_URL) {
-      throw new Error("DATABASE_URL nao configurada.");
+      throw new Error("DATABASE_URL não configurada.");
     }
 
     const adapter = new PrismaPg({

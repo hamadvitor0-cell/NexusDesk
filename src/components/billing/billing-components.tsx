@@ -66,11 +66,11 @@ export function BillingOverview() {
       </Card>
       <Card className="border-white/10 bg-card/80">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2"><CreditCard className="size-5 text-cyan-200" /> Historico</CardTitle>
+          <CardTitle className="flex items-center gap-2"><CreditCard className="size-5 text-cyan-200" /> Histórico</CardTitle>
           <CardDescription>Cobrancas mockadas.</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-3 text-sm">
-          {["Maio 2026 - R$39", "Abril 2026 - R$39", "Marco 2026 - R$39"].map((item) => (
+          {["Maio 2026 - R$39", "Abril 2026 - R$39", "Março 2026 - R$39"].map((item) => (
             <div key={item} className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.03] p-3">
               <span>{item}</span>
               <Badge variant="outline" className="rounded-md border-emerald-400/25 bg-emerald-400/10 text-emerald-200">Pago</Badge>

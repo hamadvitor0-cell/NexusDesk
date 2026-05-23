@@ -58,7 +58,7 @@ export function SearchInput({ placeholder = "Buscar..." }: { placeholder?: strin
 export function FilterBar({ children }: { children?: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 md:flex-row md:items-center">
-      <SearchInput placeholder="Buscar por nome, status, cliente ou responsavel..." />
+      <SearchInput placeholder="Buscar por nome, status, cliente ou responsável..." />
       <div className="flex items-center gap-2">
         <Button variant="outline" size="sm">
           <SlidersHorizontal data-icon="inline-start" />
@@ -96,8 +96,8 @@ export function EmptyState({
 }
 
 export function ConfirmDialog({
-  title = "Confirmar acao",
-  description = "Essa acao nao pode ser desfeita.",
+  title = "Confirmar ação",
+  description = "Essa ação não pode ser desfeita.",
   children,
 }: {
   title?: string;

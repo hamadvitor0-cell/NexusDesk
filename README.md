@@ -2,7 +2,7 @@
 
 O sistema operacional moderno para times produtivos.
 
-NexusDesk e um SaaS full stack para centralizar projetos, tarefas, documentos, tickets, clientes, arquivos, notificacoes, atividades, billing e automacoes em workspaces multi-tenant.
+O NexusDesk é um SaaS full stack para centralizar projetos, tarefas, documentos, tickets, clientes, arquivos, notificações, atividades, billing e automações em workspaces multi-tenant. A interface foi pensada para apresentação profissional, portfólio e evolução futura para produto comercial.
 
 ## Stack
 
@@ -16,17 +16,25 @@ NexusDesk e um SaaS full stack para centralizar projetos, tarefas, documentos, t
 - UploadThing preparado
 - Vercel-ready e GitHub-ready
 
-## Funcionalidades
+## Funcionalidades implementadas
 
-- Landing page premium com pricing, FAQ, mockups e CTA
-- Login, cadastro, recuperacao de senha e modo demo
-- Dashboard autenticado com sidebar, header, command menu e badge de demo
-- Workspaces multi-tenant com membros e roles
-- Projetos, tarefas, kanban, documentos, tickets, clientes, arquivos e atividades
-- Notificacoes internas com contador
-- Billing mockado com planos Free, Pro e Business
-- IA assistiva mockada com componentes prontos para provider real
+- Landing page premium com hero, mockups, pricing, FAQ e CTA final
+- Login com credenciais seed e feedback visual
+- Modo demonstração sem cadastro via cookie em `/api/demo`
+- Dashboard interno com sidebar, header, breadcrumbs, command menu e badge de demo
+- Workspaces multi-tenant modelados no Prisma com membros e roles
+- Telas de projetos, tarefas, kanban, documentos, tickets, clientes, arquivos, atividades, notificações, IA e billing
+- Rotas protegidas em `/app` via `src/proxy.ts`
 - Schema Prisma completo com seed inicial
+- Metadata básica para landing, pricing, login e demo
+
+## O que é demonstrativo ou mockado
+
+- A IA assistiva usa respostas mockadas, com arquitetura separada para conectar OpenAI, Gemini ou OpenRouter.
+- Billing exibe planos, limites e histórico visual, mas ainda não cobra de verdade.
+- Upload possui estrutura visual e contratos preparados, mas não envia arquivos reais sem configurar UploadThing.
+- Convites por email estão estruturados, mas o envio real ainda depende de um provider como Resend.
+- Parte dos CRUDs internos usa dados demo para apresentação; as ações persistentes devem ser conectadas ao Prisma nas próximas etapas.
 
 ## Rodar localmente
 
@@ -38,14 +46,14 @@ pnpm dev
 
 Abra `http://localhost:3000`.
 
-Credenciais seed/mock:
+Credenciais seed:
 
 ```txt
 email: vitor@example.com
 senha: nexusdesk123
 ```
 
-## Variaveis de ambiente
+## Variáveis de ambiente
 
 Copie `.env.example` para `.env.local` e configure:
 
@@ -53,18 +61,18 @@ Copie `.env.example` para `.env.local` e configure:
 cp .env.example .env.local
 ```
 
-Principais variaveis:
+Principais variáveis:
 
-- `DATABASE_URL`: URL PostgreSQL
-- `NEXTAUTH_SECRET`: segredo longo e aleatorio
-- `NEXTAUTH_URL`: URL local ou de producao
-- `UPLOADTHING_SECRET` e `UPLOADTHING_APP_ID`: upload real
-- `OPENAI_API_KEY`: IA real futura
-- `STRIPE_SECRET_KEY` e `STRIPE_WEBHOOK_SECRET`: billing real futuro
+- `DATABASE_URL`: URL PostgreSQL.
+- `NEXTAUTH_SECRET`: segredo longo e aleatório.
+- `NEXTAUTH_URL`: URL local ou de produção.
+- `UPLOADTHING_SECRET` e `UPLOADTHING_APP_ID`: upload real.
+- `OPENAI_API_KEY`: IA real futura.
+- `STRIPE_SECRET_KEY` e `STRIPE_WEBHOOK_SECRET`: billing real futuro.
 
 ## Banco de dados
 
-O projeto usa Prisma 7. A URL fica em `prisma.config.ts`, nao no `schema.prisma`.
+O projeto usa Prisma 7. A URL fica em `prisma.config.ts`.
 
 ```bash
 pnpm db:generate
@@ -72,7 +80,7 @@ pnpm db:push
 pnpm db:seed
 ```
 
-Para migrations versionadas:
+Para migrations versionadas em desenvolvimento:
 
 ```bash
 pnpm db:migrate
@@ -80,39 +88,43 @@ pnpm db:migrate
 
 Seed inicial:
 
-- Usuario: Vitor Hamad, `vitor@example.com`
-- Workspace: Agencia Nexus, `agencia-nexus`
-- Projetos, tarefas, documentos, clientes, tickets, atividades e notificacoes de exemplo
+- Usuário: Vitor Hamad, `vitor@example.com`
+- Workspace: Agência Nexus, `agencia-nexus`
+- Projetos, tarefas, documentos, clientes, tickets, atividades e notificações de exemplo
 
 ## Modo demo
 
-Use a rota:
+Acesse:
 
 ```txt
 /demo
 ```
 
-ou clique em `Entrar no modo demo`. A rota `/api/demo` cria o cookie `nexusdesk-demo` e redireciona para `/app/demo-workspace`.
+ou clique em `Ver demonstração` / `Entrar no modo demo`. A rota `/api/demo` cria o cookie `nexusdesk-demo` e redireciona automaticamente para `/app/demo-workspace`, sem cadastro manual.
 
 ## Deploy na Vercel
 
-1. Crie um projeto na Vercel apontando para este repositório.
-2. Configure as variaveis de ambiente no dashboard da Vercel.
-3. Rode:
+O projeto está preparado para Vercel. Configure as variáveis de ambiente no dashboard da Vercel e rode:
 
 ```bash
 vercel --prod
 ```
 
-Se usar Git integration, cada push para `main` dispara deploy automatico.
+Com Git integration, cada push para `main` pode disparar deploy automático.
 
-URL preferencial:
+URL pública configurada no projeto:
+
+```txt
+https://nexusdesk-app.vercel.app
+```
+
+URL preferencial, se disponível:
 
 ```txt
 https://nexusdesk.vercel.app
 ```
 
-Fallbacks caso a URL esteja ocupada:
+Fallbacks sugeridos:
 
 ```txt
 https://nexus-desk.vercel.app
@@ -121,48 +133,28 @@ https://nexusdesk-saas.vercel.app
 https://nexusdesk-hub.vercel.app
 ```
 
-## Conectar ao GitHub
+## GitHub
 
-Com GitHub CLI:
+Repositório remoto:
 
-```bash
-gh auth login
-gh repo create NexusDesk --public --source=. --remote=origin --push
+```txt
+https://github.com/hamadvitor0-cell/NexusDesk
 ```
 
 Para atualizar:
 
 ```bash
 git add .
-git commit -m "Update NexusDesk"
+git commit -m "Refine NexusDesk quality and demo flow"
 git push
 ```
 
-## O que esta real
+## Próximas melhorias
 
-- App Next.js funcional com build de producao
-- UI premium responsiva com shadcn/ui
-- Rotas públicas e internas
-- Protecao simples de `/app` via `proxy.ts`
-- Auth.js Credentials Provider com usuario seed/mock
-- Prisma schema completo e validado
-- Seed inicial
-- Command menu, dashboard, kanban, tickets, documentos, clientes, billing, arquivos e IA
-
-## O que esta mockado/preparado
-
-- IA assistiva ainda usa respostas mockadas
-- Billing nao cobra de verdade
-- Upload real ainda nao envia arquivos
-- Convites por email ainda nao disparam email real
-- CRUDs usam UI e dados demo; mutacoes reais devem ser conectadas ao Prisma nas actions
-
-## Proximas melhorias
-
-- Conectar CRUDs completos ao PostgreSQL via Server Actions
-- Adicionar Stripe ou Mercado Pago
-- Implementar UploadThing real
-- Conectar IA com OpenAI, Gemini ou OpenRouter
-- Criar convites por email com Resend
-- Adicionar testes end-to-end com Playwright
-- Adicionar GitHub Actions para CI e preview deploy
+- Conectar CRUDs completos ao PostgreSQL via Server Actions.
+- Adicionar Stripe ou Mercado Pago para assinatura real.
+- Implementar upload real com UploadThing.
+- Conectar IA com OpenAI, Gemini ou OpenRouter.
+- Criar convites por email com Resend.
+- Adicionar testes end-to-end com Playwright.
+- Adicionar GitHub Actions para CI e preview deploy.

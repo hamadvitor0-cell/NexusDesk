@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Bell, Bot, Building2, FileText, FolderKanban, History, LifeBuoy, LockKeyhole, Search, ShieldCheck, Sparkles, UploadCloud, Workflow } from "lucide-react";
+import { ArrowRight, Bell, Bot, Building2, CheckCircle2, Clock3, FileText, FolderKanban, History, LifeBuoy, LockKeyhole, Search, ShieldCheck, Sparkles, UploadCloud, Workflow } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -12,25 +12,66 @@ import { pricingPlans } from "@/lib/constants";
 
 const features = [
   ["Projetos e tarefas", "Planeje entregas, acompanhe progresso e organize prioridades.", FolderKanban],
-  ["Documentos internos", "Processos, decisoes e conhecimento em um editor limpo.", FileText],
-  ["Tickets de suporte", "Fila de atendimento com status, SLA visual e responsaveis.", LifeBuoy],
-  ["Clientes e CRM simples", "Historico, contatos e contexto de cada cliente.", Building2],
-  ["Notificacoes", "Atribuicoes, mencoes e prazos em um unico centro.", Bell],
+  ["Documentos internos", "Processos, decisões e conhecimento em um editor limpo.", FileText],
+  ["Tickets de suporte", "Fila de atendimento com status, SLA visual e responsáveis.", LifeBuoy],
+  ["Clientes e CRM simples", "Histórico, contatos e contexto de cada cliente.", Building2],
+  ["Notificações", "Atribuições, menções e prazos em um único centro.", Bell],
   ["IA assistiva", "Transforme ideias em tarefas, resuma tickets e gere respostas.", Bot],
-  ["Historico de atividades", "Audit log para entender tudo que mudou.", History],
-  ["Automacoes", "Regras para criar atividades e notificar responsaveis.", Workflow],
+  ["Histórico de atividades", "Audit log para entender tudo que mudou.", History],
+  ["Automações", "Regras para criar atividades e notificar responsáveis.", Workflow],
   ["Upload de arquivos", "Anexos preparados para tarefas, tickets e documentos.", UploadCloud],
-  ["Busca global", "Command menu rapido para encontrar e criar qualquer item.", Search],
+  ["Busca global", "Command menu rápido para encontrar e criar qualquer item.", Search],
 ] as const;
 
 const painPoints = [
-  "tarefas espalhadas",
-  "documentos perdidos",
-  "clientes sem historico",
-  "tickets esquecidos",
-  "times sem visibilidade",
-  "excesso de ferramentas",
-  "dificuldade para acompanhar prioridades",
+  "Tarefas espalhadas",
+  "Documentos perdidos",
+  "Clientes sem histórico",
+  "Tickets esquecidos",
+  "Times sem visibilidade",
+  "Excesso de ferramentas",
+  "Prioridades difíceis de acompanhar",
+];
+
+const kanbanColumns = [
+  {
+    title: "Backlog",
+    accent: "bg-slate-300",
+    tasks: [
+      { title: "Mapear fluxo de onboarding", meta: "Produto", progress: 28 },
+      { title: "Priorizar integrações do trimestre", meta: "Estratégia", progress: 36 },
+    ],
+  },
+  {
+    title: "Em progresso",
+    accent: "bg-cyan-300",
+    tasks: [
+      { title: "Redesenhar painel do cliente", meta: "Design", progress: 64 },
+      { title: "Criar automação para ticket urgente", meta: "Suporte", progress: 48 },
+    ],
+  },
+  {
+    title: "Revisão",
+    accent: "bg-violet-300",
+    tasks: [
+      { title: "Validar permissões por cargo", meta: "Segurança", progress: 82 },
+      { title: "Revisar copy da base de conhecimento", meta: "Docs", progress: 72 },
+    ],
+  },
+  {
+    title: "Concluído",
+    accent: "bg-emerald-300",
+    tasks: [
+      { title: "Publicar checklist de release", meta: "Operações", progress: 100 },
+      { title: "Padronizar respostas de suporte", meta: "CX", progress: 100 },
+    ],
+  },
+];
+
+const tickets = [
+  { title: "Cliente não recebe convite", client: "NovaLabs", priority: "Urgente", status: "Aberto" },
+  { title: "Dúvida sobre cobrança Pro", client: "PixelForge", priority: "Média", status: "Em atendimento" },
+  { title: "Solicitar exportação de relatórios", client: "CoreSoft", priority: "Alta", status: "Aguardando cliente" },
 ];
 
 function FadeIn({ children, className }: { children: React.ReactNode; className?: string }) {
@@ -59,13 +100,13 @@ export function LandingPage() {
           <span className="font-semibold tracking-tight">NexusDesk</span>
         </Link>
         <nav className="hidden items-center gap-6 text-sm text-slate-400 md:flex">
-          <Link href="#features" className="hover:text-white">Produto</Link>
-          <Link href="/pricing" className="hover:text-white">Precos</Link>
-          <Link href="/demo" className="hover:text-white">Demo</Link>
-          <Link href="/login" className="hover:text-white">Login</Link>
+          <Link href="#produto" className="transition hover:text-white">Produto</Link>
+          <Link href="/pricing" className="transition hover:text-white">Preços</Link>
+          <Link href="/demo" className="transition hover:text-white">Demo</Link>
+          <Link href="/login" className="transition hover:text-white">Login</Link>
         </nav>
-        <Button className="bg-cyan-300 text-slate-950 hover:bg-cyan-200">
-          <Link href="/register">Comecar gratis</Link>
+        <Button render={<Link href="/register" />} className="bg-cyan-300 text-slate-950 shadow-lg shadow-cyan-400/15 hover:bg-cyan-200 focus-visible:ring-cyan-200/40">
+          Começar grátis
         </Button>
       </header>
 
@@ -77,14 +118,14 @@ export function LandingPage() {
                 O sistema operacional moderno para equipes que querem executar melhor.
               </h1>
               <p className="mt-5 max-w-xl text-base leading-7 text-slate-300 md:text-lg md:leading-8">
-                Centralize tarefas, documentos, tickets, clientes e automacoes em um unico workspace rapido, bonito e inteligente.
+                Centralize tarefas, documentos, tickets, clientes e automações em um único workspace rápido, bonito e inteligente.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <Button size="lg" className="h-11 bg-cyan-300 text-slate-950 hover:bg-cyan-200">
-                  <Link href="/register" className="flex items-center gap-2">Comecar gratis <ArrowRight className="size-4" /></Link>
+                <Button render={<Link href="/register" />} size="lg" className="h-11 bg-cyan-300 text-slate-950 shadow-lg shadow-cyan-400/15 hover:bg-cyan-200 focus-visible:ring-cyan-200/40">
+                  Começar grátis <ArrowRight data-icon="inline-end" />
                 </Button>
-                <Button size="lg" variant="outline" className="h-11 border-white/10 bg-white/[0.04] text-white hover:bg-white/[0.08]">
-                  <Link href="/api/demo">Ver demonstracao</Link>
+                <Button render={<Link href="/api/demo" />} size="lg" variant="outline" className="h-11 border-white/10 bg-white/[0.04] text-white hover:border-cyan-300/30 hover:bg-white/[0.08] focus-visible:ring-cyan-200/30">
+                  Ver demonstração
                 </Button>
               </div>
             </div>
@@ -106,7 +147,7 @@ export function LandingPage() {
           </div>
         </section>
 
-        <LandingSection title="Quando o trabalho se espalha, a execucao fica lenta." description="O NexusDesk foi desenhado para tirar ruido operacional do caminho e devolver clareza ao time.">
+        <LandingSection title="Quando o trabalho se espalha, a execução fica lenta." description="O NexusDesk foi desenhado para tirar ruído operacional do caminho e devolver clareza ao time.">
           <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
             {painPoints.map((point) => (
               <div key={point} className="rounded-xl border border-white/10 bg-white/[0.035] p-4 text-sm text-slate-300">
@@ -117,7 +158,7 @@ export function LandingPage() {
           </div>
         </LandingSection>
 
-        <LandingSection id="features" title="Tudo que um workspace pequeno precisa para operar serio." description="Projetos, suporte, documentos, clientes, arquivos, atividades e IA com a mesma linguagem visual.">
+        <LandingSection id="produto" title="Tudo que um workspace pequeno precisa para operar sério." description="Projetos, suporte, documentos, clientes, arquivos, atividades e IA com a mesma linguagem visual.">
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
             {features.map(([title, description, Icon]) => (
               <Card key={title} className="border-white/10 bg-white/[0.035]">
@@ -133,7 +174,7 @@ export function LandingPage() {
           </div>
         </LandingSection>
 
-        <LandingSection title="Kanban visual, documentos focados e tickets com contexto." description="A interface combina operacao de produto, suporte e conhecimento sem trocar de ferramenta.">
+        <LandingSection title="Kanban visual, documentos focados e tickets com contexto." description="A interface combina operação de produto, suporte e conhecimento sem trocar de ferramenta.">
           <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
             <KanbanMockup />
             <div className="grid gap-5">
@@ -143,24 +184,24 @@ export function LandingPage() {
           </div>
         </LandingSection>
 
-        <LandingSection title="Transforme ideias em tarefas, resuma tickets, gere respostas e organize documentos com ajuda da IA." description="O modulo de IA comeca mockado neste MVP, mas a arquitetura esta pronta para conectar provedores reais.">
+        <LandingSection title="Transforme ideias em tarefas, resuma tickets, gere respostas e organize documentos com ajuda da IA." description="Neste MVP, a IA usa respostas demonstrativas. A arquitetura já está separada para conectar OpenAI, Gemini ou OpenRouter.">
           <div className="grid gap-4 md:grid-cols-3">
             {["Transformar texto em tarefas", "Sugerir prioridade de ticket", "Gerar briefing de projeto"].map((item) => (
               <div key={item} className="rounded-xl border border-cyan-300/15 bg-cyan-300/[0.055] p-5">
                 <Sparkles className="mb-5 size-5 text-cyan-200" />
                 <p className="font-medium">{item}</p>
-                <p className="mt-2 text-sm leading-6 text-slate-400">Acoes rapidas para reduzir trabalho repetitivo sem perder controle.</p>
+                <p className="mt-2 text-sm leading-6 text-slate-400">Ações rápidas para reduzir trabalho repetitivo sem perder controle.</p>
               </div>
             ))}
           </div>
         </LandingSection>
 
-        <LandingSection title="Seguranca e organizacao para multi-tenant desde o inicio." description="Workspaces isolados, membros, roles, historico e permissoes fazem parte da base do produto.">
+        <LandingSection title="Segurança e organização para multi-tenant desde o início." description="Workspaces isolados, membros, roles, histórico e permissões fazem parte da base do produto.">
           <div className="grid gap-4 md:grid-cols-4">
             {[
               ["Workspaces isolados", LockKeyhole],
-              ["Permissoes por cargo", ShieldCheck],
-              ["Historico de atividades", History],
+              ["Permissões por cargo", ShieldCheck],
+              ["Histórico de atividades", History],
               ["Controle de membros", Building2],
             ].map(([title, Icon]) => (
               <div key={title as string} className="rounded-xl border border-white/10 bg-white/[0.035] p-5">
@@ -171,19 +212,19 @@ export function LandingPage() {
           </div>
         </LandingSection>
 
-        <LandingSection title="Planos simples para comecar hoje e evoluir depois." description="Billing visual completo, pronto para receber Stripe ou Mercado Pago.">
+        <LandingSection title="Planos simples para começar hoje e evoluir depois." description="Billing visual completo, pronto para receber Stripe ou Mercado Pago.">
           <div className="grid gap-4 lg:grid-cols-3">
             {pricingPlans.map((plan) => <PricingCard key={plan.name} plan={plan} />)}
           </div>
         </LandingSection>
 
-        <LandingSection title="Perguntas frequentes" description="O essencial para apresentar o projeto em portfolio ou evoluir para produto real.">
+        <LandingSection id="features" title="Perguntas frequentes" description="O essencial para apresentar o projeto em portfólio ou evoluir para produto real.">
           <div className="grid gap-3 md:grid-cols-2">
             {[
-              ["O modo demo precisa de conta?", "Nao. Ele cria uma sessao demonstrativa por cookie e abre dados ficticios."],
-              ["O banco esta modelado?", "Sim. O schema Prisma cobre usuarios, workspaces, membros, CRUDs, billing e automacoes."],
-              ["A IA ja chama um provedor real?", "Nao. A UI e o servico estao preparados, mas a resposta e mockada."],
-              ["Upload e pagamento estao ativos?", "As telas e contratos existem; as chaves reais devem ser configuradas depois."],
+              ["O modo demo precisa de conta?", "Não. Ele cria uma sessão demonstrativa por cookie e abre dados fictícios."],
+              ["O banco está modelado?", "Sim. O schema Prisma cobre usuários, workspaces, membros, entidades de trabalho, billing e automações."],
+              ["A IA já chama um provedor real?", "Não. A UI e o serviço estão preparados, mas a resposta é mockada."],
+              ["Upload e pagamento estão ativos?", "As telas e contratos existem; as chaves reais devem ser configuradas depois."],
             ].map(([q, a]) => (
               <div key={q} className="rounded-xl border border-white/10 bg-white/[0.035] p-5">
                 <p className="font-medium">{q}</p>
@@ -194,12 +235,12 @@ export function LandingPage() {
         </LandingSection>
 
         <section className="mx-auto max-w-7xl px-5 py-20">
-          <div className="rounded-2xl border border-cyan-300/20 bg-gradient-to-br from-cyan-300/[0.11] via-blue-400/[0.08] to-violet-500/[0.10] p-8 text-center md:p-12">
+          <div className="rounded-2xl border border-cyan-300/20 bg-gradient-to-br from-cyan-300/[0.13] via-blue-400/[0.08] to-violet-500/[0.10] p-8 text-center shadow-2xl shadow-cyan-950/20 md:p-12">
             <h2 className="text-3xl font-semibold md:text-5xl">Comece a organizar seu time hoje.</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-slate-300">Gerencie tarefas, documentos, tickets, clientes e automacoes em um unico workspace inteligente.</p>
+            <p className="mx-auto mt-4 max-w-2xl text-slate-300">Gerencie tarefas, documentos, tickets, clientes e automações em um único workspace inteligente.</p>
             <div className="mt-8 flex justify-center gap-3">
-              <Button className="bg-cyan-300 text-slate-950 hover:bg-cyan-200"><Link href="/register">Comecar gratis</Link></Button>
-              <Button variant="outline" className="border-white/10 bg-white/[0.04] text-white"><Link href="/api/demo">Entrar no modo demo</Link></Button>
+              <Button render={<Link href="/register" />} className="bg-cyan-300 text-slate-950 hover:bg-cyan-200">Começar grátis</Button>
+              <Button render={<Link href="/api/demo" />} variant="outline" className="border-white/10 bg-white/[0.04] text-white hover:bg-white/[0.08]">Entrar no modo demo</Button>
             </div>
           </div>
         </section>
@@ -209,7 +250,13 @@ export function LandingPage() {
         <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 text-sm text-slate-400 md:grid-cols-[1fr_auto]">
           <p>NexusDesk · O sistema operacional moderno para times produtivos.</p>
           <div className="flex flex-wrap gap-4">
-            {["Produto", "Recursos", "Precos", "Login", "Termos", "Privacidade", "GitHub"].map((link) => <span key={link}>{link}</span>)}
+            <Link href="#produto" className="hover:text-white">Produto</Link>
+            <Link href="#features" className="hover:text-white">Recursos</Link>
+            <Link href="/pricing" className="hover:text-white">Preços</Link>
+            <Link href="/login" className="hover:text-white">Login</Link>
+            <span>Termos</span>
+            <span>Privacidade</span>
+            <Link href="https://github.com/hamadvitor0-cell/NexusDesk" className="hover:text-white">GitHub</Link>
           </div>
         </div>
       </footer>
@@ -244,7 +291,7 @@ function DashboardMockup() {
         <div className="grid gap-3">
           <div className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.03] p-3">
             <span className="text-sm text-slate-300">Buscar ou criar...</span>
-            <Badge variant="outline" className="border-cyan-300/20 bg-cyan-300/10 text-cyan-100">Modo demonstracao</Badge>
+            <Badge variant="outline" className="border-cyan-300/20 bg-cyan-300/10 text-cyan-100">Modo demonstração</Badge>
           </div>
           <div className="grid gap-3 md:grid-cols-3">
             {["Projetos", "Tarefas abertas", "Tickets"].map((item, index) => (
@@ -265,22 +312,23 @@ function DashboardMockup() {
 }
 
 function KanbanMockup({ compact }: { compact?: boolean }) {
-  const columns = ["Backlog", "Em progresso", "Revisao", "Concluido"];
+  const columns = compact ? kanbanColumns.slice(0, 2) : kanbanColumns;
   return (
-    <div className="rounded-xl border border-white/10 bg-[#0B0F19]/80 p-4">
+    <div className="rounded-xl border border-white/10 bg-[#0B0F19]/80 p-4 shadow-xl shadow-black/20">
       <div className="mb-4 flex items-center justify-between">
         <h3 className="font-semibold">Kanban</h3>
         {!compact ? <Badge variant="outline" className="border-white/10 text-slate-300">Tarefas</Badge> : null}
       </div>
       <div className={`grid gap-3 ${compact ? "grid-cols-2" : "md:grid-cols-4"}`}>
-        {columns.map((column, index) => (
-          <div key={column} className="rounded-lg border border-white/10 bg-white/[0.03] p-3">
-            <p className="mb-3 text-xs text-slate-400">{column}</p>
-            {[0, 1].map((item) => (
-              <div key={item} className="mb-2 rounded-lg border border-white/10 bg-[#10131C] p-3">
-                <p className="text-xs font-medium">{["Criar landing", "Auth", "Dashboard", "QA"][index]}</p>
+        {columns.map((column) => (
+          <div key={column.title} className="rounded-lg border border-white/10 bg-white/[0.03] p-3">
+            <p className="mb-3 flex items-center gap-2 text-xs font-medium text-slate-300"><span className={`size-2 rounded-full ${column.accent}`} />{column.title}</p>
+            {column.tasks.map((task) => (
+              <div key={task.title} className="mb-2 rounded-lg border border-white/10 bg-[#10131C] p-3 transition hover:-translate-y-0.5 hover:border-cyan-300/25">
+                <p className="text-xs font-medium">{task.title}</p>
+                <p className="mt-1 text-[11px] text-slate-500">{task.meta}</p>
                 <div className="mt-3 h-1.5 rounded-full bg-white/10">
-                  <div className="h-full rounded-full bg-cyan-300" style={{ width: `${45 + index * 12}%` }} />
+                  <div className="h-full rounded-full bg-cyan-300" style={{ width: `${task.progress}%` }} />
                 </div>
               </div>
             ))}
@@ -293,15 +341,18 @@ function KanbanMockup({ compact }: { compact?: boolean }) {
 
 function NotionMockup() {
   return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.035] p-5">
+    <div className="rounded-xl border border-white/10 bg-white/[0.035] p-5 shadow-xl shadow-black/15">
       <div className="mb-4 flex items-center gap-3">
         <FileText className="size-5 text-cyan-200" />
         <h3 className="font-semibold">Roadmap do produto</h3>
       </div>
       <div className="grid gap-3 text-sm text-slate-400">
         <p className="text-slate-200">Prioridades do trimestre</p>
-        <p>IA assistiva, automacoes, billing e relatorios.</p>
-        <div className="rounded-lg border border-white/10 bg-[#10131C] p-3">Checklist de release</div>
+        <p>IA assistiva, automações, billing e relatórios operacionais.</p>
+        <div className="rounded-lg border border-white/10 bg-[#10131C] p-3">
+          <div className="mb-2 flex items-center gap-2 text-slate-200"><CheckCircle2 className="size-4 text-emerald-200" />Checklist de release</div>
+          <p className="text-xs leading-5">Permissões, QA mobile, plano de rollout e comunicação com clientes.</p>
+        </div>
       </div>
     </div>
   );
@@ -309,16 +360,19 @@ function NotionMockup() {
 
 function TicketsMockup({ compact }: { compact?: boolean }) {
   return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.035] p-5">
+    <div className="rounded-xl border border-white/10 bg-white/[0.035] p-5 shadow-xl shadow-black/15">
       <div className="mb-4 flex items-center gap-3">
         <LifeBuoy className="size-5 text-cyan-200" />
         <h3 className="font-semibold">Tickets</h3>
       </div>
       <div className="grid gap-2">
-        {["Erro no login", "Duvida sobre cobranca", "Feature request"].slice(0, compact ? 2 : 3).map((ticket, index) => (
-          <div key={ticket} className="flex items-center justify-between rounded-lg border border-white/10 bg-[#10131C] p-3 text-sm">
-            <span>{ticket}</span>
-            <Badge variant="outline" className={index === 0 ? "border-rose-400/30 bg-rose-400/10 text-rose-200" : "border-cyan-400/25 bg-cyan-400/10 text-cyan-100"}>{index === 0 ? "Urgente" : "Media"}</Badge>
+        {tickets.slice(0, compact ? 2 : 3).map((ticket, index) => (
+          <div key={ticket.title} className="rounded-lg border border-white/10 bg-[#10131C] p-3 text-sm transition hover:border-cyan-300/25">
+            <div className="flex items-center justify-between gap-3">
+              <span className="font-medium">{ticket.title}</span>
+              <Badge variant="outline" className={index === 0 ? "border-rose-400/30 bg-rose-400/10 text-rose-200" : "border-cyan-400/25 bg-cyan-400/10 text-cyan-100"}>{ticket.priority}</Badge>
+            </div>
+            <p className="mt-1 flex items-center gap-2 text-xs text-slate-500"><Clock3 className="size-3" />{ticket.client} · {ticket.status}</p>
           </div>
         ))}
       </div>

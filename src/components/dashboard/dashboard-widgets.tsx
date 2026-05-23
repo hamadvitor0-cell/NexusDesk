@@ -149,7 +149,7 @@ export function ActivityFeed({ activities = demoActivities }: { activities?: Act
     <Card className="border-white/10 bg-card/80">
       <CardHeader>
         <CardTitle>Feed de atividades</CardTitle>
-        <CardDescription>Historico auditavel do workspace.</CardDescription>
+        <CardDescription>Histórico auditável do workspace.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         {activities.map((activity) => (
